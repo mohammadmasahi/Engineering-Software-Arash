@@ -25,3 +25,6 @@ Each project has its own overview and version folders. Source and documentation 
 | [مساح](./massah/) | [v3.0.0](./massah/v3.0.0/) | مستندات و APK |
 
 هر پروژه راهنمای اختصاصی و پوشه نسخه‌های مجزا دارد. سورس و مستندات جدا نگهداری می‌شوند؛ بسته‌های اجرایی خارج از Git آماده شده‌اند و پس از بررسی، می‌توانند با نام پروژه و نسخه در بخش انتشارها قرار گیرند. وجود نسخه در آرشیو به معنی تأیید اجرای آن نیست.
+
+## Imported Projects | پروژه‌های واردشده
+[Project Index | فهرست پروژه‌ها](PROJECT_INDEX.md)
