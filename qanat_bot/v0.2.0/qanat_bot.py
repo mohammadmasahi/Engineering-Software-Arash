@@ -4,6 +4,7 @@ import os
 import re
 import sys
 import time
+from itertools import groupby
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import HTTPRedirectHandler, Request, build_opener
@@ -67,11 +68,12 @@ def poll_once(call, offset=None):
     # Advance the cursor only in ascending order, even for unordered batches.
     valid = (item for item in updates if isinstance(item, dict)
              and type(item.get("update_id")) is int and item["update_id"] >= 0)
-    for item in sorted(valid, key=lambda entry: entry["update_id"]):
-        uid = item["update_id"]
+    ordered = sorted(valid, key=lambda item: item["update_id"])
+    for uid, copies in groupby(ordered, key=lambda item: item["update_id"]):
         if offset is not None and uid < offset:
             continue
-        reply = reply_for(item)
+        # A partial copy must not consume the ID before a usable message.
+        reply = next(filter(None, map(reply_for, copies)), None)
         if reply:
             try:
                 call("sendMessage", reply)

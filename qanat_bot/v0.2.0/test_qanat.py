@@ -29,6 +29,38 @@ class QanatTests(unittest.TestCase):
         self.assertIsNone(bot.poll_once(lambda *_: [update("/start", -1),
                                                     update("/start", True)]))
 
+    def test_incomplete_duplicate_does_not_hide_valid_command(self):
+        sent = []
+
+        def fake(method, data):
+            if method == "getUpdates":
+                return [update("/start", 12), {"update_id": 11},
+                        update("  ", 11), update("/pamileh", 11), update("/start", 11)]
+            sent.append(data["text"])
+
+        self.assertEqual(13, bot.poll_once(fake, 11))
+        self.assertEqual([bot.UNKNOWN, bot.HELP], sent)
+
+    def test_unusable_group_still_advances_cursor(self):
+        def fake(method, data):
+            self.assertEqual("getUpdates", method)
+            return [update(None, 42), {"update_id": 42}]
+
+        self.assertEqual(43, bot.poll_once(fake))
+
+    def test_failed_send_does_not_retry_duplicate(self):
+        attempts = []
+
+        def fake(method, data):
+            if method == "getUpdates":
+                return [update("/start", 8), update("/sohrab", 8)]
+            attempts.append(data["text"])
+            raise bot.ApiError("unconfirmed")
+
+        with redirect_stderr(io.StringIO()):
+            self.assertEqual(9, bot.poll_once(fake))
+        self.assertEqual([bot.HELP], attempts)
+
     def test_unknown_status_for_all_four_commands(self):
         for command in ["/arvaneh", "/sohrab", "/pamileh", "/khosro"]:
             with self.subTest(command=command):
