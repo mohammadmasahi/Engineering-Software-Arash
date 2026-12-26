@@ -1,4 +1,5 @@
 import io
+from http.client import IncompleteRead, BadStatusLine
 import unittest
 from contextlib import redirect_stderr
 from unittest.mock import patch
@@ -110,6 +111,45 @@ class QanatTests(unittest.TestCase):
     def test_reject_bad_update_response(self):
         with self.assertRaises(bot.ApiError):
             bot.poll_once(lambda *args: None)
+
+    def test_truncated_poll_retries_without_losing_offset(self):
+        with patch.dict("os.environ", {"TOKEN": "fake"}), patch("qanat_bot.build_opener") as opener, \
+                patch("qanat_bot.time.sleep") as sleep, redirect_stderr(io.StringIO()) as log:
+            response = opener.return_value.open.return_value.__enter__.return_value
+            response.read.side_effect = [
+                b'{"ok":true,"result":[{"update_id":7}]}',
+                IncompleteRead(b"private"), KeyboardInterrupt()
+            ]
+            with self.assertRaises(KeyboardInterrupt):
+                bot.main()
+            sleep.assert_called_once_with(5)
+            requests = opener.return_value.open.call_args_list
+            self.assertEqual(3, len(requests))
+            for call in requests[1:]:
+                self.assertIn("offset=8", call.args[0].full_url)
+            self.assertNotIn("private", log.getvalue())
+
+    def test_broken_send_ack_does_not_repeat_or_stop_batch(self):
+        with patch("qanat_bot.build_opener") as opener, redirect_stderr(io.StringIO()) as log:
+            response = opener.return_value.open.return_value.__enter__.return_value
+            response.read.side_effect = [IncompleteRead(b"private"), b'{"ok":true}']
+
+            def call(method, data):
+                if method == "getUpdates":
+                    return [update("/start", 1), update("/sohrab", 2)]
+                return bot.request("fake", method, data)
+
+            self.assertEqual(3, bot.poll_once(call))
+            self.assertEqual(2, opener.return_value.open.call_count)
+            self.assertIn("unconfirmed", log.getvalue())
+            self.assertNotIn("private", log.getvalue())
+
+    def test_bad_status_does_not_expose_response(self):
+        with patch("qanat_bot.build_opener") as opener:
+            opener.return_value.open.side_effect = BadStatusLine("private")
+            with self.assertRaises(bot.ApiError) as error:
+                bot.request("fake", "getUpdates", {})
+            self.assertNotIn("private", str(error.exception))
 
     def test_transport_error_does_not_expose_token(self):
         with patch("qanat_bot.build_opener") as opener:

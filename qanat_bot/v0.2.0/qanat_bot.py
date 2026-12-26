@@ -4,6 +4,7 @@ import os
 import re
 import sys
 import time
+from http.client import HTTPException
 from itertools import groupby
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
@@ -51,7 +52,7 @@ def request(token, method, data):
     try:
         with build_opener(NoRedirect()).open(req, timeout=35) as response:
             result = json.load(response)
-    except (OSError, HTTPError, URLError, ValueError):
+    except (OSError, HTTPException, HTTPError, URLError, ValueError):
         raise ApiError("Bale request failed") from None
     if not isinstance(result, dict) or result.get("ok") is not True:
         raise ApiError("Bale did not confirm the request")
