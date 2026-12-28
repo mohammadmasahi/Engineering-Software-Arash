@@ -1,11 +1,10 @@
 # qanat-bot
 
-Development snapshots / نسخه‌های توسعه
+An early messaging prototype for a qanat project. It does not read a live sensor.
 
-- [v0.1.0](v0.1.0/README.md)
+نمونهٔ اولیهٔ پیام‌رسانی برای پروژهٔ قنات است و به حسگر واقعی وصل نیست.
 
-## Modular development | توسعه ماژولار
+## Versions
 
-Development branch: `module/qanat-bot`. Integration target: `develop`. Existing versions are preserved; readiness is not yet verified.
-
-این ماژول پس از آزمون و بررسی رابط‌ها به نرم‌افزار جامع متصل خواهد شد.
+- [v0.2.0 Python source](v0.2.0/qanat_bot.py)
+- [v0.1.0](v0.1.0/README.md) · [Setup / راه‌اندازی](v0.1.0/HOW_TO_USE.md)

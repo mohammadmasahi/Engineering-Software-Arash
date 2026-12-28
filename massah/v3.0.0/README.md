@@ -4,11 +4,9 @@
 
 ## English
 
-An engineering-oriented Android project preserved as a recovered APK and documentation. Its original implementation is not present in the current repository.
+I recovered the Android package and some notes. I still need the original source.
 
-
-
-**Archive status:** Documentation / APK only. This is a recovered snapshot; no new build or device test is claimed.
+**Archive status:** Documentation / APK only. This archive has not been rebuilt or tested again on a device.
 
 ### Getting started
 
@@ -23,11 +21,11 @@ Read docs/USAGE.md. The APK has been recovered from its original ZIP; verify its
 
 ### Release assets
 
-**Prepared local release assets (not yet published or independently validated):**
+**Package names for this version**
 
 - `massah-v3.0.0-android.apk`
 
-[Repository releases](https://github.com/mohammadmasahi/06-Engineering-Software-Projects/releases)
+[Repository releases](https://github.com/mohammadmasahi/Engineering-Software-Arash/releases)
 
 ### Notes before use
 
@@ -35,11 +33,9 @@ Version is inferred from the archive filename; the APK manifest and source equiv
 
 ## فارسی
 
-پروژه اندرویدی در حوزه مهندسی که بسته APK بازیابی‌شده و مستندات آن حفظ شده‌اند؛ پیاده‌سازی اصلی هنوز در مخزن موجود نیست.
+از مساح فعلاً فایل اندروید و چند یادداشت باقی مانده. کد اصلی را هنوز پیدا نکرده‌ام.
 
-
-
-**وضعیت آرشیو:** مستندات و APK. این نسخه بازیابی شده است؛ ادعای ساخت یا آزمون جدید دستگاه وجود ندارد.
+**وضعیت آرشیو:** مستندات و APK. این نسخه را از آرشیو برگردانده‌ام. هنوز آن را دوباره نساخته‌ام و روی دستگاه امتحان نکرده‌ام.
 
 ### راه‌اندازی
 
@@ -54,11 +50,11 @@ Version is inferred from the archive filename; the APK manifest and source equiv
 
 ### فایل‌های انتشار
 
-**فایل‌های انتشار آماده‌شده محلی (هنوز منتشر یا مستقلاً اعتبارسنجی نشده‌اند):**
+**نام فایل‌های این نسخه**
 
 - `massah-v3.0.0-android.apk`
 
-[بخش انتشارهای مخزن](https://github.com/mohammadmasahi/06-Engineering-Software-Projects/releases)
+[بخش انتشارهای مخزن](https://github.com/mohammadmasahi/Engineering-Software-Arash/releases)
 
 ### نکات پیش از استفاده
 
